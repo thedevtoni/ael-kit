@@ -1,0 +1,7 @@
+/*
+ * For an app that runs Tailwind v4 itself: import after "tailwindcss". Brings the tokens, the
+ * utilities and type roles, and has Tailwind scan the library's own classes.
+ */
+@import "./tokens.css";
+@import "./type.css";
+@source "../";

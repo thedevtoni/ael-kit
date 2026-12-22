@@ -1,0 +1,9 @@
+ael-kit
+Derived from the AEL Workbench UI (https://github.com/0xff-ai/ael, directory ui/), Apache-2.0,
+at commit 4601933ebd962638d8a6786d136166516876c675.
+
+Changes: components were separated from AEL's graph, schema and router and take plain props;
+trees.css and the diagrams, atlas layout and data layers were left out; src/derived/ and the
+`primary` button are new. theme/tokens.css and theme/type.css are unmodified copies.
+
+Fonts: Inter, Geist Sans, Geist Mono and Geist Serif are under the SIL Open Font License 1.1.
