@@ -4,8 +4,10 @@ import { Select as Base } from '@base-ui/react/select';
 import { CaretDownIcon, CheckIcon } from '@phosphor-icons/react';
 import { Glide } from '../atoms/Glide.tsx';
 
+// `scroll-fade-none!`: the scroll fades are animations that never finish, and Base UI waits for a
+// popup's animations before it unmounts it and returns focus. Their mask also hides the shadow.
 export const POPUP =
-  'surface-popup motion-popup max-h-[min(440px,var(--available-height))] min-w-[var(--anchor-width)] overflow-y-auto py-1';
+  'surface-popup motion-popup scroll-fade-none! max-h-[min(440px,var(--available-height))] min-w-[var(--anchor-width)] overflow-y-auto py-1';
 const ITEM =
   'grid cursor-default grid-cols-[14px_1fr] items-center gap-2 px-3 py-1 pointer-coarse:py-2.5';
 
@@ -104,7 +106,7 @@ const INLINE = {
     value: 't-mono-s truncate text-ink',
     caret: 11,
     offset: 6,
-    popup: 'surface-popup motion-popup max-h-[320px] min-w-[220px] overflow-y-auto py-1',
+    popup: 'surface-popup motion-popup scroll-fade-none! max-h-[320px] min-w-[220px] overflow-y-auto py-1',
     item: 't-mono-s flex h-7 cursor-default items-center px-3 text-ink data-selected:font-medium pointer-coarse:h-10',
   },
 } as const;

@@ -36,7 +36,7 @@ export function Menu({
       <BaseMenu.Trigger render={trigger} />
       <BaseMenu.Portal>
         <BaseMenu.Positioner side="bottom" align={align} sideOffset={2} className="z-50">
-          <BaseMenu.Popup className={`${POPUP} min-w-[160px] outline-none`}>
+          <BaseMenu.Popup className={`${POPUP} min-w-[160px]`}>
             <Glide source="highlighted" fill="bg-selection">
               {items.map((i) =>
                 'separator' in i ? (

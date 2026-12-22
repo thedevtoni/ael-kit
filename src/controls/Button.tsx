@@ -1,6 +1,7 @@
 'use client';
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react';
 import { useLinkComponent } from '../atoms/link.tsx';
+import { Spinner } from '../feedback/Spinner.tsx';
 
 const PRESS = 'transition-transform duration-100 ease-out active:scale-[0.97]';
 
@@ -26,13 +27,58 @@ const DISABLED_PRIMARY =
 const classOf = (variant: ButtonVariant, className: string) =>
   `${VARIANT[variant]} ${variant === 'primary' ? DISABLED_PRIMARY : DISABLED} ${className}`;
 
+// The label stays in place, unseen, so the button keeps its width and its accessible name.
+// It still takes the pointer: a second press must not land on what lies behind it.
+const LOADING = 'relative cursor-default text-transparent! *:opacity-0 active:scale-100!';
+
+// `aria-disabled` and not `disabled`, which would drop the focus of whoever pressed it. Preventing
+// the click also stops a form's submit, Enter in a field included.
+const BUSY = {
+  'aria-busy': true,
+  'aria-disabled': true,
+  onClick: (e: MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+  },
+  // A popup's trigger also opens on these.
+  onMouseDown: undefined,
+  onPointerDown: undefined,
+  onKeyDown: undefined,
+} as const;
+
 export function Button({
   variant = 'outline',
   className = '',
   type = 'button',
+  loading = false,
+  children,
   ...rest
-}: ComponentPropsWithRef<'button'> & { variant?: ButtonVariant }) {
-  return <button type={type} className={classOf(variant, className)} {...rest} />;
+}: ComponentPropsWithRef<'button'> & {
+  variant?: ButtonVariant;
+  /** Its action is under way: the label gives way to a spinner and presses do nothing. */
+  loading?: boolean;
+}) {
+  return (
+    <button
+      type={type}
+      className={classOf(variant, loading ? `${LOADING} ${className}` : className)}
+      {...rest}
+      {...(loading ? BUSY : undefined)}
+    >
+      {loading ? (
+        <>
+          {children}
+          <span
+            className={`absolute inset-0 flex items-center justify-center opacity-100! ${variant === 'primary' ? 'text-on-invert in-disabled:text-ink' : 'text-ink'}`}
+          >
+            <Spinner />
+          </span>
+        </>
+      ) : (
+        children
+      )}
+    </button>
+  );
 }
 
 /** The same looks on a link, drawn by the app's link component. */

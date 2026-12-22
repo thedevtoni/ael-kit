@@ -23,7 +23,16 @@ import {
   ViewTabs,
 } from '../src/index.ts';
 import { ENTITIES, RULES } from './data.ts';
-import { ChapterView, chapters } from './specimens.tsx';
+import { ChapterView } from './chapter.tsx';
+import { chapter as canvas } from './chapters/canvas.tsx';
+import { chapter as charts } from './chapters/charts.tsx';
+import { chapter as chat } from './chapters/chat.tsx';
+import { chapter as data } from './chapters/data.tsx';
+import { chapter as feedback } from './chapters/feedback.tsx';
+import { chapter as forms } from './chapters/forms.tsx';
+import { chapter as navigation } from './chapters/navigation.tsx';
+import { chapter as pickers } from './chapters/pickers.tsx';
+import { chapters } from './specimens.tsx';
 import { MARKS, Workbench } from './workbench.tsx';
 
 const ITEMS: CommandItem[] = [
@@ -44,6 +53,8 @@ const ITEMS: CommandItem[] = [
   })),
 ];
 
+const ADDED = [forms, pickers, feedback, navigation, data, charts, canvas, chat];
+
 function App() {
   const [view, setView] = useState<'components' | 'map'>(
     location.hash === '#map' ? 'map' : 'components',
@@ -53,7 +64,7 @@ function App() {
   const [ws, setWs] = useState('self');
   const [marks, setMarks] = useState<('health' | 'diff' | 'pinned')[]>([]);
   const compact = useMedia(`(max-width: ${SHELL.compactBelow - 1}px)`, false);
-  const list = useMemo(() => chapters(() => setJump(true)), []);
+  const list = useMemo(() => [...chapters(() => setJump(true)), ...ADDED], []);
   const nav: TreeNode[] = list.map((c) => ({
     type: 'group',
     id: c.id,

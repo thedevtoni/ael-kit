@@ -62,11 +62,21 @@ import { LinkProvider, ThemeSync } from '@thedevtoni/ael-kit';
 | Feedback | `StatusPlate` `Finding` `FindingsButton` `Meter` `Banner` `ErrorMessage` `PendingNote` |
 | Map | `NodeCard` `NodeFrame` `NodeCardButton` `EdgeLine` `Legend` `RelationLegendItem` `ColorKey` |
 | Shell | `TopBar` `BranchLabel` `Tree` `Minimap` `PanelHeader` `PaneHeader` `PaneToolbar` `FloatingPanel` `Sheet` `CommandPalette` `ThemeToggle` |
-| Derived | `TextField` `TextArea` `Checkbox` `Dialog` `Menu` `Tooltip`, and `Button variant="primary"` |
+| Forms | `TextField` `TextArea` `NumberField` `Checkbox` `Switch` `RadioGroup` `Slider` `RangeSlider` `FileUpload` `Combobox` `MultiSelect` `Calendar` `RangeCalendar` `DatePicker` `DateRangePicker` |
+| Popups and messages | `Dialog` `ConfirmDialog` `Popover` `Menu` `Tooltip` `ToastProvider` `useToast` `EmptyState` `Skeleton` `SkeletonBlock` `Spinner` |
+| Navigation | `AppShell` `Sidebar` `Breadcrumbs` `UserMenu` `Avatar` `AvatarGroup` |
+| Data | `FilterBar` `Pagination` `StatTile` `StatRow`, and `DataTable` with sorting, selection and a sticky header |
+| Charts | `LineChart` `BarChart` `Sparkline` |
+| Canvas | `Canvas` `TreeCanvas` `treeLayout` |
+| Chat | `MessageList` `Message` `PromptInput` `Attachments` `ToolCall` `Suggestions` |
 
-**Derived** parts do not exist in AEL. They are composed from its tokens, because most apps need them.
+From Forms down, and in `Button` the `primary` variant and `loading`, the parts do not exist in AEL. They are composed from its tokens.
 
-Not included: the diagrams (boundary matrix, flow line, state rail), the map's automatic layout and pan and zoom, draggable pane edges, the file tree, syntax highlighting (`CodeLines` and `SourcePane` take tokens; `codeTheme` has the colours) and row virtualization in `SourcePane`.
+Text, numbers and dates are in English (`en-US`) until you pass `labels` and `locale` or the matching props.
+
+The logic is plain TypeScript with no React in it: dates, sorting, filtering, file checks, chart scales and tree layout.
+
+Not included: the diagrams (boundary matrix, flow line, state rail), the map's automatic graph layout, draggable pane edges, the file tree, syntax highlighting (`CodeLines` and `SourcePane` take tokens; `codeTheme` has the colours) and row virtualization in `SourcePane`.
 
 ## The design rules
 

@@ -124,14 +124,26 @@ export function Glide({ source = 'pointer', fill, className = '', children }: Gl
     [],
   );
 
-  // Base UI moves `data-highlighted` itself; follow it.
+  // Base UI moves `data-highlighted` itself; follow it. Filtering moves the highlighted row without
+  // touching the mark, and a popup is sized after its list mounts, so rows and size count too.
   useEffect(() => {
     const root = container.current;
     if (source !== 'highlighted' || root === null) return;
     const observer = new MutationObserver(() => measure(false));
-    observer.observe(root, { subtree: true, attributeFilter: ['data-highlighted'] });
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      attributeFilter: ['data-highlighted'],
+    });
+    // Absent in jsdom, where nothing has a size anyway.
+    const resized =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => measure(false));
+    resized?.observe(root);
     measure(true);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      resized?.disconnect();
+    };
   }, [source, measure]);
 
   // Content scrolling under a still pointer changes what is under it.

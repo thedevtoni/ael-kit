@@ -1,5 +1,5 @@
 'use client';
-// Loading and failure. No spinners: a note appears only when reading takes longer than a moment,
+// Loading and failure. A note appears only when reading takes longer than a moment,
 // and failures are a plain sentence naming what went wrong.
 import { type ReactNode, useEffect, useState } from 'react';
 
