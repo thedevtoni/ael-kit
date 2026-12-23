@@ -20,12 +20,25 @@ function firstLetter(word: string): string | undefined {
   return undefined;
 }
 
+/** The name with a space for each bracketed remark. Searches, as a pattern is slow on many open brackets. */
+function withoutRemarks(name: string): string {
+  let kept = '';
+  let start = 0;
+  for (;;) {
+    const open = name.indexOf('(', start);
+    const close = open < 0 ? -1 : name.indexOf(')', open);
+    if (close < 0) return kept + name.slice(start);
+    kept += `${name.slice(start, open)} `;
+    start = close + 1;
+  }
+}
+
 /** The first and last word's letters; one letter for a one-word name. Empty when it has none. */
 export function initials(name: string): string {
   const plain = name.normalize('NFC');
   const letters = (text: string) => text.split(/\s+/u).flatMap((word) => firstLetter(word) ?? []);
   // A bracketed remark is not part of the name, unless it is all there is.
-  const words = letters(plain.replace(/\([^)]*\)/gu, ' '));
+  const words = letters(withoutRemarks(plain));
   const [first, ...rest] = words.length > 0 ? words : letters(plain);
   if (first === undefined) return '';
   const last = rest.at(-1);

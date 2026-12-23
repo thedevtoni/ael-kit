@@ -6,7 +6,7 @@ import { type Chapter, ChapterView } from './chapter.tsx';
 
 const files = import.meta.glob<{ chapter: Chapter }>('./chapters/*.tsx');
 const name = new URLSearchParams(location.search).get('chapter') ?? '';
-const load = files[`./chapters/${name}.tsx`];
+const load = Object.entries(files).find(([path]) => path === `./chapters/${name}.tsx`)?.[1];
 if (load === undefined) throw new Error(`No chapter "${name}"`);
 const { chapter } = await load();
 

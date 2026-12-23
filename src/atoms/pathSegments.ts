@@ -4,7 +4,14 @@
  * separator.
  */
 export function pathSegments(path: string, suffix = ''): string[] {
-  const segments = path.match(/.*?(?:\/|::)|.+$/g) ?? [];
+  const segments: string[] = [];
+  let start = 0;
+  for (const { 0: separator, index } of path.matchAll(/\/|::/g)) {
+    const end = index + separator.length;
+    segments.push(path.slice(start, end));
+    start = end;
+  }
+  if (start < path.length) segments.push(path.slice(start));
   const last = segments.length - 1;
   if (suffix === '' || last < 0) return segments;
   return [...segments.slice(0, last), `${segments[last]}${suffix}`];
